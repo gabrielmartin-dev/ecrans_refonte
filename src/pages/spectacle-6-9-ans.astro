@@ -4,7 +4,10 @@ import Cta from '@components/Cta.astro';
 import Faq from '@components/Faq.astro';
 import type { FaqItem } from '@components/Faq.astro';
 import OptimizedImage from '@components/OptimizedImage.astro';
+import Structures from '@components/Structures.astro';
+import Testimonials from '@components/Testimonials.astro';
 import { spectacleMetadata } from '@lib/schema';
+import { testimonials } from '@lib/content';
 
 const faqItems: FaqItem[] = [
   { q: "Quelle est la durée totale de l'intervention ?", a: "Le spectacle dure 30 minutes, suivi d'un temps de débat participatif de 30 minutes avec les élèves. Comptez environ 1 heure au total pour l'intervention." },
@@ -28,8 +31,8 @@ const jsonLd = spectacleMetadata({
 ---
 
 <Layout
-  title="Spectacle écrans 6-9 ans – École primaire, Marseille"
-  description="Spectacle participatif sur les écrans pour les CP, CE1, CE2 (6-9 ans). 30 min de théâtre + 30 min de débat, en école primaire. Marseille et PACA."
+  title="Spectacle prévention écrans école 6-9 ans – Marseille"
+  description="Spectacle de prévention des écrans pour les GS, CP, CE1, CE2 (6-9 ans) : 30 min de théâtre participatif + 30 min de débat. Écoles et médiathèques à Marseille et en PACA."
   jsonLd={jsonLd}
 >
 
@@ -78,7 +81,7 @@ const jsonLd = spectacleMetadata({
       <div class="grid md:grid-cols-2 gap-10 md:gap-20 items-center">
         <div>
           <h2 class="font-heading font-black text-2xl sm:text-3xl text-text-main mb-5">
-            Le spectacle
+            Un spectacle de prévention des écrans à l'école
           </h2>
           <div class="font-body text-gray-600 leading-relaxed space-y-4">
             <p>
@@ -277,25 +280,18 @@ const jsonLd = spectacleMetadata({
   </section>
 
   <!-- POUR QUELLES STRUCTURES -->
-  <section class="bg-white py-14 sm:py-20" aria-label="Structures concernées">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <h2 class="font-heading font-black text-2xl sm:text-3xl text-text-main mb-8 text-center">
-        Pour quelles structures ?
-      </h2>
-      <div class="grid sm:grid-cols-3 gap-4">
-        {[
-          { label: 'Écoles primaires', desc: "Intervention scolaire en classe ou en salle polyvalente. Idéal pour les CP, CE1 et CE2." },
-          { label: 'Médiathèques', desc: "Animation sur les temps de vacances ou en partenariat avec les écoles." },
-          { label: 'Centres sociaux & mairies', desc: "Programme pédagogique dans le cadre d'actions de prévention numérique." },
-        ].map(({ label, desc }) => (
-          <div class="border-l-4 border-accent pl-4 py-1">
-            <p class="font-heading font-bold text-sm text-text-main mb-1">{label}</p>
-            <p class="font-body text-xs text-gray-500 leading-relaxed">{desc}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <Structures
+    title="Écoles, médiathèques, mairies : un spectacle pour chaque structure"
+    intro="Une intervention clé en main, sans équipement technique, pour les enfants de 6 à 9 ans."
+    items={[
+    { title: "Écoles maternelles et élémentaires", text: "Intervention scolaire sur les écrans pour la grande section, le CP, le CE1 et le CE2, dans votre école : salle de motricité, salle polyvalente ou salle de classe. En lien avec le parcours EMI du cycle 2 et le volet citoyen du projet d'école." },
+    { title: "Médiathèques & bibliothèques", text: "Animation jeune public sur les écrans pendant les vacances scolaires, lors d'un temps fort autour du numérique ou en partenariat avec les écoles du territoire." },
+    { title: "Mairies & centres sociaux", text: "Action de prévention numérique pour les 6-9 ans dans le cadre d'un programme municipal, d'un accueil de loisirs ou d'un projet d'éducation populaire. Le débat ouvre le dialogue entre enfants et adultes." },
+    ]}
+  />
+
+  <!-- TÉMOIGNAGES -->
+  <Testimonials flush quotes={[testimonials.familles, testimonials.mairie]} />
 
   <!-- FAQ -->
   <section class="bg-gray-50 py-14 sm:py-20" aria-label="Questions fréquentes">
