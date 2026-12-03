@@ -26,6 +26,7 @@ export function spectacleMetadata({ name, description, path, minAge, maxAge, faq
       image: `${site}/images/og-image.jpg`,
       provider: { '@id': canonicalOrganizationId },
       areaServed: [
+        { '@type': 'Country', name: 'France' },
         { '@type': 'City', name: 'Marseille' },
         { '@type': 'AdministrativeArea', name: 'Bouches-du-Rhône' },
         { '@type': 'AdministrativeArea', name: "Provence-Alpes-Côte d'Azur" },
@@ -92,6 +93,10 @@ export const organizationSchema = {
     },
   ],
   areaServed: [
+    {
+      '@type': 'Country',
+      name: 'France',
+    },
     {
       '@type': 'AdministrativeArea',
       name: 'Bouches-du-Rhône',
