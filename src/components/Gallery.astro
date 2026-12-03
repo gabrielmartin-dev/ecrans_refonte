@@ -1,9 +1,13 @@
 ---
+import { imageSrcset } from '@lib/images.mjs';
+
 interface Props {
   photos: { src: string; alt: string }[];
   count?: number;
 }
 const { photos } = Astro.props;
+// Vignettes : copies réduites. La lightbox garde l'image d'origine (attribut src).
+const thumbSizes = '(min-width: 1280px) 17vw, (min-width: 1024px) 20vw, (min-width: 768px) 25vw, 34vw';
 ---
 
 <div class="gallery-grid" id="gallery-grid">
@@ -16,6 +20,10 @@ const { photos } = Astro.props;
     >
       <img
         src={photo.src}
+        srcset={imageSrcset(photo.src)}
+        sizes={thumbSizes}
+        width="480"
+        height="320"
         alt={photo.alt}
         loading="lazy"
         decoding="async"

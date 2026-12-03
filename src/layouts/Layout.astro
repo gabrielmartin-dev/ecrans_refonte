@@ -2,6 +2,11 @@
 import SEO from '@components/SEO.astro';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
+import { imageSrcset } from '@lib/images.mjs';
+// Polices hébergées sur le site (fichiers variables, font-display: swap) :
+// plus de requête vers Google Fonts, 2 fichiers au lieu de 7 graisses.
+import '@fontsource-variable/raleway/wght.css';
+import '@fontsource-variable/nunito/wght.css';
 
 interface Props {
   title: string;
@@ -11,6 +16,8 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
   preloadImage?: string;
+  /** À fournir quand l'image préchargée est affichée via OptimizedImage (même `sizes`). */
+  preloadSizes?: string;
   video?: {
     url: string;
     type?: string;
@@ -19,7 +26,8 @@ interface Props {
   };
 }
 
-const { preloadImage, ...seoProps } = Astro.props;
+const { preloadImage, preloadSizes, ...seoProps } = Astro.props;
+const preloadSrcset = preloadImage && preloadSizes ? imageSrcset(preloadImage) : undefined;
 
 // Le `type` permet aux navigateurs sans support du format d'ignorer le preload
 // plutôt que de télécharger un fichier qu'ils ne pourront pas décoder.
@@ -42,34 +50,6 @@ const preloadImageType = preloadImage
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
 
-    <style>
-      @font-face {
-        font-family: 'Raleway Fallback';
-        font-display: swap;
-        src: local('Raleway');
-      }
-      @font-face {
-        font-family: 'Nunito Fallback';
-        font-display: swap;
-        src: local('Nunito');
-      }
-    </style>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;900&family=Nunito:wght@400;600;700&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;900&family=Nunito:wght@400;600;700&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
-
     <meta name="google-site-verification" content="pUgm5gUZcvRwqpUNeClExgfROGM-P84Uj2YxoZ-M2I4" />
 
     {preloadImage && (
@@ -77,6 +57,8 @@ const preloadImageType = preloadImage
         rel="preload"
         as="image"
         href={preloadImage}
+        imagesrcset={preloadSrcset}
+        imagesizes={preloadSrcset ? preloadSizes : undefined}
         type={preloadImageType}
         fetchpriority="high"
       />
