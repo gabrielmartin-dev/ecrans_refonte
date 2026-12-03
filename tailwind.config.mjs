@@ -10,8 +10,8 @@ export default {
       },
       fontFamily: {
         // TYPO À VALIDER — familles à confirmer via DevTools sur lesecranspastoutletemps.fr
-        heading: ['Raleway', 'sans-serif'],
-        body: ['Nunito', 'sans-serif'],
+        heading: ['Raleway Variable', 'Raleway', 'sans-serif'],
+        body: ['Nunito Variable', 'Nunito', 'sans-serif'],
       },
       fontSize: {
         // TYPO À VALIDER — tailles à confirmer via DevTools

@@ -37,6 +37,7 @@ const jsonLdVideo = {
   description="Spectacle participatif de prévention des écrans pour les enfants de 6 à 12 ans : 30 min de théâtre + 30 min de débat. Écoles, médiathèques, mairies à Marseille et en PACA."
   jsonLd={[jsonLdWebsite, organizationSchema, jsonLdVideo]}
   preloadImage="/images/hero-illustration.webp"
+  preloadSizes="(min-width: 768px) 512px, 100vw"
   video={{ url: 'https://www.youtube.com/embed/Pc4mR2p0zK0', type: 'text/html', width: 1280, height: 720 }}
 >
 
@@ -83,6 +84,7 @@ const jsonLdVideo = {
           height="715"
           loading="eager"
           fetchpriority="high"
+          sizes="(min-width: 768px) 512px, 100vw"
           class="relative w-full object-contain"
         />
       </div>
@@ -150,7 +152,7 @@ const jsonLdVideo = {
         ].map(({ src, name, role, alt, cls }) => (
           <div class="text-center">
             <div class="aspect-square overflow-hidden rounded-sm bg-gray-800 mb-3 ring-2 ring-transparent hover:ring-accent transition-all duration-200">
-              <OptimizedImage src={src} alt={alt} width="200" height="200" loading="lazy" class={`w-full h-full ${cls}`} />
+              <OptimizedImage src={src} alt={alt} width="200" height="200" loading="lazy" sizes="(min-width: 640px) 270px, 45vw" class={`w-full h-full ${cls}`} />
             </div>
             <p class="font-heading font-bold text-sm text-white">{name}</p>
             <p class="font-body text-xs text-gray-400 mt-0.5">{role}</p>
@@ -198,14 +200,33 @@ const jsonLdVideo = {
 
       <div class="max-w-3xl mx-auto">
         <div class="relative w-full aspect-video rounded-sm overflow-hidden shadow-[0_12px_32px_rgba(28,28,28,0.25)] ring-1 ring-text-main/10">
-          <iframe
-            class="absolute inset-0 w-full h-full"
-            src="https://www.youtube.com/embed/Pc4mR2p0zK0"
-            title="Vidéo du spectacle Les écrans pas tout le temps"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen
-            loading="lazy"
-          ></iframe>
+          <!-- Vignette légère : le lecteur YouTube (≈1 Mo, cookies tiers) ne se charge qu'au clic. -->
+          <button
+            type="button"
+            class="yt-facade group absolute inset-0 w-full h-full p-0 border-0 bg-black cursor-pointer"
+            data-video-id="Pc4mR2p0zK0"
+            data-title="Vidéo du spectacle Les écrans pas tout le temps"
+            aria-label="Lire la vidéo du spectacle Les écrans pas tout le temps"
+          >
+            <picture>
+              <source srcset="https://i.ytimg.com/vi_webp/Pc4mR2p0zK0/maxresdefault.webp" type="image/webp" />
+              <img
+                src="https://i.ytimg.com/vi/Pc4mR2p0zK0/maxresdefault.jpg"
+                alt=""
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+                class="absolute inset-0 w-full h-full object-cover"
+              />
+            </picture>
+            <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+              <svg width="68" height="48" viewBox="0 0 68 48" class="drop-shadow-lg">
+                <path class="fill-[#212121] opacity-80 group-hover:fill-[#f00] group-hover:opacity-100 group-focus-visible:fill-[#f00] group-focus-visible:opacity-100 transition-colors" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55C3.97 2.33 2.27 4.81 1.48 7.74.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"/>
+                <path d="M45 24 27 14v20" fill="#fff"/>
+              </svg>
+            </span>
+          </button>
         </div>
       </div>
     </div>
@@ -308,6 +329,21 @@ const jsonLdVideo = {
     </div>
   </section>
 
+<script>
+  // Remplace la vignette par le lecteur (youtube-nocookie) au premier clic.
+  document.querySelectorAll<HTMLButtonElement>('.yt-facade').forEach((button) => {
+    button.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.className = 'absolute inset-0 w-full h-full';
+      iframe.src = `https://www.youtube-nocookie.com/embed/${button.dataset.videoId}?autoplay=1`;
+      iframe.title = button.dataset.title ?? '';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      button.replaceWith(iframe);
+      iframe.focus();
+    }, { once: true });
+  });
+</script>
 </Layout>
 
 <style>

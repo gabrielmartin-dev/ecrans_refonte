@@ -1,7 +1,7 @@
 /*
   Link: <https://www.lesecranspastoutletemps.fr/sitemap.xml>; rel="sitemap"
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://web3forms.com; style-src 'self' 'unsafe-inline'; img-src *; connect-src 'self' https://api.web3forms.com
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://web3forms.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src *; font-src 'self'; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin

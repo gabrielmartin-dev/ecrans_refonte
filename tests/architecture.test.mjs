@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
 import { createSitemap } from '../scripts/sitemap.mjs';
-import { prepareImages, imageSources, publishImages } from '../src/lib/images.mjs';
+import { prepareImages, imageSources, imageSrcset, publishImages } from '../src/lib/images.mjs';
 import { spectacleMetadata, canonicalOrganizationId } from '../src/lib/schema.ts';
 
 function fixture(t) {
@@ -95,4 +95,25 @@ test('image preparation prefers the original over a stale WebP and fails on corr
   writeFileSync(join(source, 'broken.jpg'), 'invalid source');
   await assert.rejects(prepareImages(source, generated), /Image conversion failed/);
   assert.ok(!existsSync(join(generated, 'broken.webp.tmp')));
+});
+
+test('image preparation adds downsized copies to srcset without upscaling or cropping', async t => {
+  const root = fixture(t);
+  const source = join(root, 'sources'); const generated = join(root, 'generated'); const output = join(root, 'dist');
+  mkdirSync(source);
+  await sharp({ create: { width: 1600, height: 1000, channels: 3, background: 'red' } }).jpeg().toFile(join(source, 'large.jpg'));
+  await sharp({ create: { width: 700, height: 700, channels: 3, background: 'blue' } }).webp().toFile(join(source, 'medium.webp'));
+  await sharp({ create: { width: 300, height: 200, channels: 3, background: 'green' } }).png().toFile(join(source, 'small.png'));
+  await prepareImages(source, generated);
+  assert.equal(imageSrcset('/images/large.jpg', generated),
+    '/images/large-480w.webp 480w, /images/large-960w.webp 960w, /images/large.webp 1600w');
+  assert.equal(imageSrcset('/images/medium.webp', generated), '/images/medium-480w.webp 480w, /images/medium.webp 700w');
+  assert.equal(imageSrcset('/images/small.png', generated), undefined);
+  const resized = await sharp(join(generated, 'large-960w.webp')).metadata();
+  assert.deepEqual([resized.width, resized.height], [960, 600]);
+  publishImages(output, generated);
+  assert.ok(existsSync(join(output, 'medium-480w.webp')));
+  rmSync(join(source, 'medium.webp')); await prepareImages(source, generated);
+  assert.ok(!existsSync(join(generated, 'medium-480w.webp')));
+  assert.equal(imageSrcset('/images/medium.webp', generated), undefined);
 });

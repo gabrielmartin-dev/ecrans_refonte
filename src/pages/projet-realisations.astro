@@ -51,6 +51,7 @@ const galleryPhotos = [
 ---
 
 <Layout
+  preloadImage="/images/deco-01.webp"
   title="Réalisations – Spectacle écrans enfants à Marseille et en PACA"
   description="+90 interventions scolaires, 4 000 élèves sensibilisés. Réalisations et partenaires du spectacle Les écrans pas tout le temps - Marseille et région PACA."
   jsonLd={jsonLd}
@@ -87,6 +88,7 @@ const galleryPhotos = [
             height={450}
             loading="eager"
             fetchpriority="high"
+            sizes="(min-width: 1024px) 480px, 50vw"
             class="relative w-full aspect-[4/3] object-cover rounded-sm"
           />
         </div>
@@ -175,6 +177,7 @@ const galleryPhotos = [
               width={720}
               height={405}
               loading="lazy"
+              sizes="(min-width: 1024px) 720px, 100vw"
               class="w-full aspect-[16/9] object-cover block"
             />
             <div class="absolute inset-0 ring-2 ring-inset ring-gray-900/10 rounded-sm pointer-events-none" aria-hidden="true"></div>

@@ -12,11 +12,19 @@ const pages = readdirSync('dist', { recursive: true }).filter(path => path.endsW
 let variants = 0;
 for (const page of pages) {
   const html = readFileSync(join('dist', page), 'utf8');
-  for (const [tag] of html.matchAll(/<source\b[^>]*>/g)) {
-    const source = attribute(tag, 'srcset');
-    assert.ok(source && existsSync(join('dist', source)), `Missing generated image: ${source}`);
-    variants++;
+  for (const [tag] of html.matchAll(/<(?:source|img|link)\b[^>]*>/g)) {
+    const srcset = attribute(tag, 'srcset') ?? attribute(tag, 'imagesrcset');
+    if (!srcset) { assert.ok(!tag.startsWith('<source'), 'A <source> needs a srcset'); continue; }
+    for (const candidate of srcset.split(',')) {
+      const [source, descriptor] = candidate.trim().split(/\s+/);
+      if (!source.startsWith('/')) continue;
+      assert.ok(existsSync(join('dist', source)), `Missing generated image: ${source}`);
+      if (descriptor) assert.ok(attribute(tag, 'sizes') ?? attribute(tag, 'imagesizes'), `srcset without sizes: ${source}`);
+      variants++;
+    }
   }
+  assert.ok(!html.includes('fonts.googleapis.com'), `Google Fonts still requested: ${page}`);
+  assert.ok(!/<iframe\b[^>]*youtube\.com/.test(html), `YouTube player loaded without a click: ${page}`);
   const robots = [...html.matchAll(/<meta\b[^>]*>/g)].map(match => match[0]).find(tag => attribute(tag, 'name') === 'robots');
   if (robots && attribute(robots, 'content')?.includes('noindex')) {
     if (page !== '404.html') assert.ok(!urls.some(url => url.includes('/mentions-legales/')));

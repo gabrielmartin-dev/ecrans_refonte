@@ -19,7 +19,7 @@ Astro + Tailwind CSS + TypeScript strict. Pas de React/Next/Vue. Pas de CMS.
 - **URL de staging :** `ecransrefonte.pages.dev`
 - **Formulaire contact :** Web3Forms (clé : `587e8bb5-1715-4a5f-87e5-20512bd2566c`)
 - **Analytics :** aucun pour l'instant
-- **Typos :** Raleway + Nunito (placeholders - à confirmer via DevTools sur le site Wix)
+- **Typos :** Raleway + Nunito, hébergées localement via `@fontsource-variable` (plus de Google Fonts)
 - **Accent couleur :** `#F8E71C` (jaune), texte `#1C1C1C`
 - **Favicon :** hors scope pour l'instant
 
@@ -56,7 +56,7 @@ Astro + Tailwind CSS + TypeScript strict. Pas de React/Next/Vue. Pas de CMS.
 - [x] `README.md` - comment éditer le contenu, ajouter une image, déployer
 - [x] GitHub Actions CI - build + check liens cassés
 - [x] Lightbox `/projet-realisations` : vraie modale dans `Gallery.astro` (`role="dialog"`, focus trap, Escape, restauration du focus). Plus aucun `:target` dans le code - ~~fait `df40123`~~
-- [ ] Galerie : les photos ne sont jamais redimensionnées (`gallery-05.webp` = 4032x3024 / 456 Ko, les autres ~2027x2866) alors que la lightbox plafonne à 1200 px. Plusieurs Mo à gagner sur `/projet-realisations` - **attend l'accord de Béatrice** (qualité de ses photos)
+- [x] Galerie : vignettes servies en copies réduites (480/960 px, `srcset`) générées au build par `src/lib/images.mjs`, sans recadrage. La lightbox affiche toujours le fichier d'origine. Reste à faire avec l'accord de Béatrice : réduire les originaux eux-mêmes (`gallery-05.webp` = 4032x3024).
 
 ## Acquis de l'audit SEO 2026-08 (ne pas réintroduire)
 
@@ -78,6 +78,7 @@ les pièges sont faciles à refaire :
   les deux divergent.
 - **`PerformingGroup` n'accepte pas `openingHoursSpecification`** (propriété de
   `LocalBusiness`/`Place`). Schema unique et partagé dans `src/lib/schema.ts`.
+- **Vidéo YouTube de l'accueil = vignette + clic** (`youtube-nocookie`). Ne pas remettre d'`<iframe>` YouTube au chargement : ≈1 Mo de JS et 4 cookies tiers, Best Practices à 73. `tests/verify-build.mjs` le vérifie.
 - **Node 22 partout** dans les workflows (requis par wrangler ^4.90).
 - **Aucun chiffre, prix, durée ou témoignage inventé.** L'audit a dû purger de
   `/contact` un prix « à partir de 150€ », une durée « 45 min » contredisant les

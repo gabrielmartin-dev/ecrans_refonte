@@ -31,6 +31,7 @@ const jsonLd = spectacleMetadata({
 ---
 
 <Layout
+  preloadImage="/images/deco-01.webp"
   title="Spectacle prévention écrans école 6-9 ans – Marseille"
   description="Spectacle de prévention des écrans pour les GS, CP, CE1, CE2 (6-9 ans) : 30 min de théâtre participatif + 30 min de débat. Écoles et médiathèques à Marseille et en PACA."
   jsonLd={jsonLd}
@@ -68,6 +69,7 @@ const jsonLd = spectacleMetadata({
             height={450}
             loading="eager"
             fetchpriority="high"
+            sizes="(min-width: 1024px) 480px, 50vw"
             class="relative w-full aspect-[4/3] object-cover rounded-sm"
           />
         </div>
@@ -195,6 +197,7 @@ const jsonLd = spectacleMetadata({
               width={600}
               height={400}
               loading="lazy"
+              sizes="(min-width: 1024px) 488px, (min-width: 640px) 50vw, 100vw"
               class="w-full aspect-[3/2] object-cover block"
             />
             <div class="absolute inset-0 ring-2 ring-inset ring-gray-900/10 rounded-sm pointer-events-none" aria-hidden="true"></div>
@@ -209,6 +212,7 @@ const jsonLd = spectacleMetadata({
               width={600}
               height={400}
               loading="lazy"
+              sizes="(min-width: 1024px) 488px, (min-width: 640px) 50vw, 100vw"
               class="w-full aspect-[3/2] object-cover block"
             />
             <div class="absolute inset-0 ring-2 ring-inset ring-gray-900/10 rounded-sm pointer-events-none" aria-hidden="true"></div>

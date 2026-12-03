@@ -1,5 +1,5 @@
 ---
-import { imageSources } from '@lib/images.mjs';
+import { imageSources, imageSrcset } from '@lib/images.mjs';
 
 interface Props {
   src: string;
@@ -8,6 +8,8 @@ interface Props {
   height?: number | string;
   loading?: 'eager' | 'lazy';
   fetchpriority?: 'high' | 'low' | 'auto';
+  /** Largeur affichée, pour que le navigateur choisisse la copie réduite adaptée. */
+  sizes?: string;
   class?: string;
 }
 
@@ -18,16 +20,23 @@ const {
   height,
   loading = 'lazy',
   fetchpriority,
+  sizes = '100vw',
   class: className,
 } = Astro.props;
 
+const srcset = imageSrcset(src);
+const isWebp = src.toLowerCase().endsWith('.webp');
 const sources = imageSources(src);
 ---
 
 <picture>
-  {sources.map(({ src, type }) => <source srcset={src} type={type} />)}
+  {sources.map(({ src: sourceSrc, type }) => (
+    <source srcset={srcset ?? sourceSrc} sizes={srcset ? sizes : undefined} type={type} />
+  ))}
   <img
     src={src}
+    srcset={isWebp ? srcset : undefined}
+    sizes={isWebp && srcset ? sizes : undefined}
     alt={alt}
     width={width}
     height={height}
