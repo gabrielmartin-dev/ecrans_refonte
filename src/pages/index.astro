@@ -2,7 +2,9 @@
 import Layout from '@layouts/Layout.astro';
 import OptimizedImage from '@components/OptimizedImage.astro';
 import Cta from '@components/Cta.astro';
+import Testimonials from '@components/Testimonials.astro';
 import { organizationSchema } from '@lib/schema';
+import { testimonials } from '@lib/content';
 
 const jsonLdWebsite = {
   '@context': 'https://schema.org',
@@ -28,17 +30,11 @@ const jsonLdVideo = {
   },
 };
 
-const testimonials = [
-  "Super pièce ! Simple et efficace ! Les élèves ont accroché et ont été réactifs ! Une belle occasion pour se questionner et interroger son rapport aux écrans !",
-  "Spectacle percutant très bien conçu et adapté à l'âge des enfants, et proche de la vie quotidienne des familles.",
-  "Artistes très professionnels. Pièce touchante et pertinente - en lien avec l'EMI & le projet Parcours Petits Explorateurs du Web avec la mairie de Marseille. Les élèves ont adoré et la maitresse aussi ! Merci.",
-  "Le message véhiculé par le spectacle a été jugé pertinent par la grande majorité des enseignants. Les élèves se sont montrés actifs et réactifs face aux situations rencontrées dans ces scénettes.",
-];
 ---
 
 <Layout
-  title="Les écrans pas tout le temps - Spectacle enfants 6-12 ans"
-  description="Spectacle participatif de sensibilisation aux écrans pour les 6-12 ans. 30 min de théâtre + 30 min de débat. Devis gratuit sous 48h, Marseille et PACA."
+  title="Spectacle écrans enfants à Marseille – Les écrans pas tout le temps"
+  description="Spectacle participatif de prévention des écrans pour les enfants de 6 à 12 ans : 30 min de théâtre + 30 min de débat. Écoles, médiathèques, mairies à Marseille et en PACA."
   jsonLd={[jsonLdWebsite, organizationSchema, jsonLdVideo]}
   preloadImage="/images/hero-illustration.webp"
   video={{ url: 'https://www.youtube.com/embed/Pc4mR2p0zK0', type: 'text/html', width: 1280, height: 720 }}
@@ -116,7 +112,7 @@ const testimonials = [
   <section class="bg-white py-16 sm:py-24" aria-label="Les deux spectacles">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
       <h2 class="font-heading font-black text-3xl sm:text-4xl text-text-main mb-4">
-        2 spectacles participatifs
+        2 spectacles participatifs sur les écrans
       </h2>
       <p class="font-body text-gray-500 max-w-lg mx-auto mb-14">
         À destination des enfants de 6 à 9 ans et de 9 à 12 ans.
@@ -252,7 +248,7 @@ const testimonials = [
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
       <div class="text-center mb-12">
         <h2 class="font-heading font-black text-3xl sm:text-4xl text-text-main mb-3">
-          Pour quelles structures&nbsp;?
+          Un spectacle pour les écoles, médiathèques et mairies
         </h2>
         <p class="font-body text-gray-500 max-w-xl mx-auto">
           Nous intervenons partout où des enfants de 6 à 12 ans sont accueillis.
@@ -273,35 +269,16 @@ const testimonials = [
       </div>
 
       <p class="text-center mt-10 font-body text-sm text-gray-500">
-        Basés à Marseille, interventions dans toute la
+        Basés à Marseille, interventions dans les Bouches-du-Rhône et toute la
         <a href="/projet-realisations/" class="font-heading font-semibold text-text-main underline underline-offset-4 decoration-accent hover:decoration-2 transition-all">région PACA</a>
         et au-delà sur demande.
       </p>
     </div>
   </section>
 
-  <section class="bg-white py-16 sm:py-24" aria-label="Témoignages">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center mb-12">
-        <h2 class="font-heading font-black text-3xl sm:text-4xl text-text-main inline-block relative">
-          Ils ont aimé
-          <span class="absolute -bottom-1.5 left-0 right-0 h-2 bg-accent" aria-hidden="true"></span>
-        </h2>
-      </div>
-
-      <div class="grid sm:grid-cols-2 gap-8 sm:gap-10">
-        {testimonials.map((quote) => (
-          <blockquote class="speech-bubble">
-            <p class="font-body text-sm leading-relaxed italic text-text-main text-center text-balance">
-              &laquo;&nbsp;{quote}&nbsp;&raquo;
-            </p>
-          </blockquote>
-        ))}
-      </div>
-    </div>
-
+  <Testimonials quotes={[testimonials.eleves, testimonials.familles, testimonials.mairie, testimonials.academie]}>
     <!-- PDF analyse retours -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-14 pt-10 border-t border-gray-100 text-center">
+    <div class="mt-14 pt-10 border-t border-gray-100 text-center">
       <p class="font-body text-gray-600 text-base sm:text-lg">
         <a
           href="/docs/retours-academie-aix-marseille.pdf"
@@ -313,7 +290,7 @@ const testimonials = [
         </a>
       </p>
     </div>
-  </section>
+  </Testimonials>
 
   <section class="bg-text-main relative overflow-hidden py-16 sm:py-24" aria-label="Contact">
     <div
@@ -336,13 +313,5 @@ const testimonials = [
 <style>
   .lightbox-target {
     scroll-behavior: smooth;
-  }
-
-  /* Bulle de BD : jaune avec ombre portée noire + queue pointue */
-  .speech-bubble {
-    background: #F8E71C;
-    border-radius: 1.25rem;
-    padding: 1.5rem 1.75rem;
-    box-shadow: 5px 5px 0 0 #1C1C1C;
   }
 </style>

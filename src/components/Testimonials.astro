@@ -1,0 +1,42 @@
+---
+interface Props {
+  quotes: readonly string[];
+  title?: string;
+  /** Supprime le padding haut quand la section précédente a le même fond. */
+  flush?: boolean;
+}
+
+const { quotes, title = 'Ils ont aimé', flush = false } = Astro.props;
+---
+
+<section class:list={['bg-white', flush ? 'pb-14 sm:pb-20' : 'py-16 sm:py-24']} aria-label="Témoignages">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-12">
+      <h2 class="font-heading font-black text-3xl sm:text-4xl text-text-main inline-block relative">
+        {title}
+        <span class="absolute -bottom-1.5 left-0 right-0 h-2 bg-accent" aria-hidden="true"></span>
+      </h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-8 sm:gap-10">
+      {quotes.map((quote) => (
+        <blockquote class="speech-bubble">
+          <p class="font-body text-sm leading-relaxed italic text-text-main text-center text-balance">
+            &laquo;&nbsp;{quote}&nbsp;&raquo;
+          </p>
+        </blockquote>
+      ))}
+    </div>
+    <slot />
+  </div>
+</section>
+
+<style>
+  /* Bulle de BD : jaune avec ombre portée noire */
+  .speech-bubble {
+    background: #F8E71C;
+    border-radius: 1.25rem;
+    padding: 1.5rem 1.75rem;
+    box-shadow: 5px 5px 0 0 #1C1C1C;
+  }
+</style>

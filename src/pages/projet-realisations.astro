@@ -4,6 +4,7 @@ import Cta from '@components/Cta.astro';
 import OptimizedImage from '@components/OptimizedImage.astro';
 import Gallery from '@components/Gallery.astro';
 import { organizationSchema } from '@lib/schema';
+import { villesParZone } from '@lib/content';
 
 const jsonLd = [
   organizationSchema,
@@ -47,19 +48,10 @@ const galleryPhotos = [
   { src: '/images/gallery-21.webp', alt: 'Samy souriant, Béatrice pointant vers le public - complicité sur scène' },
 ];
 
-const villesParZone = [
-  {
-    zone: 'Bouches-du-Rhône (13)',
-    villes: [
-      'Marseille', 'Aix-en-Provence', 'La Ciotat', 'Aubagne', 'Vitrolles',
-      'Martigues', 'Châteauneuf-les-Martigues', 'Allauch', 'Plan-de-Cuques', 'Les Pennes-Mirabeau',
-    ],
-  },
-];
 ---
 
 <Layout
-  title="Réalisations – Spectacle écrans enfants en région PACA"
+  title="Réalisations – Spectacle écrans enfants à Marseille et en PACA"
   description="+90 interventions scolaires, 4 000 élèves sensibilisés. Réalisations et partenaires du spectacle Les écrans pas tout le temps - Marseille et région PACA."
   jsonLd={jsonLd}
 >
