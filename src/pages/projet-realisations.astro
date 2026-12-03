@@ -105,7 +105,7 @@ const galleryPhotos = [
         ].map(({ n, label }) => (
           <div>
             <p class="font-heading font-black text-4xl sm:text-6xl text-text-main leading-none">{n}</p>
-            <p class="font-heading font-semibold text-xs uppercase tracking-wider text-text-main opacity-60 mt-2">{label}</p>
+            <p class="font-heading font-semibold text-xs uppercase tracking-wider text-text-main opacity-70 mt-2">{label}</p>
           </div>
         ))}
       </div>
@@ -203,7 +203,7 @@ const galleryPhotos = [
         <div class="space-y-6 mb-8">
           {villesParZone.map(({ zone, villes }) => (
             <div>
-              <p class="font-heading font-semibold text-xs uppercase tracking-widest text-gray-400 mb-3">{zone}</p>
+              <p class="font-heading font-semibold text-xs uppercase tracking-widest text-gray-500 mb-3">{zone}</p>
               <div class="flex flex-wrap gap-2">
                 {villes.map((ville) => (
                   <span class="font-heading font-semibold text-sm text-text-main border-2 border-text-main rounded-sm px-3 py-1.5">
@@ -231,7 +231,7 @@ const galleryPhotos = [
             Le spectacle en photos
           </h2>
         </div>
-        <span class="font-heading font-bold text-xs tracking-widest text-gray-600 uppercase ml-auto flex-shrink-0">
+        <span class="font-heading font-bold text-xs tracking-widest text-gray-400 uppercase ml-auto flex-shrink-0">
           {galleryPhotos.length} photos
         </span>
       </div>
