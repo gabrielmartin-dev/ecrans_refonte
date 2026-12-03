@@ -25,7 +25,11 @@ export function spectacleMetadata({ name, description, path, minAge, maxAge, faq
       description,
       image: `${site}/images/og-image.jpg`,
       provider: { '@id': canonicalOrganizationId },
-      areaServed: { '@type': 'AdministrativeArea', name: "Provence-Alpes-Côte d'Azur" },
+      areaServed: [
+        { '@type': 'City', name: 'Marseille' },
+        { '@type': 'AdministrativeArea', name: 'Bouches-du-Rhône' },
+        { '@type': 'AdministrativeArea', name: "Provence-Alpes-Côte d'Azur" },
+      ],
       audience: {
         '@type': 'Audience',
         audienceType: `Enfants de ${minAge} à ${maxAge} ans`,
